@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار محاكاة التنظيم والإدارة 2026 - منصة ببساطة</title>
+    <!-- استدعاء خط القاهرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+        }
+        .dark-mode {
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --text-color: #f9fafb;
+            --border-color: #374151;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); min-height: screen; display: flex; flex-col: column; justify-content: space-between; transition: all 0.3s ease; }
+        .banner { background: linear-gradient(to right, #f59e0b, #ea580c); color: white; text-align: center; padding: 12px; font-weight: bold; font-size: 14px; }
+        .banner a { color: white; text-decoration: underline; margin-right: 8px; }
+        .controls { max-width: 600px; width: 100%; mx: auto; margin: 15px auto 0 auto; display: flex; justify-content: space-between; padding: 0 15px; }
+        .btn-control { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-weight: bold; cursor: pointer; }
+        main { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); padding: 24px; max-width: 600px; width: 100%; text-align: center; }
+        .hidden { display: none !important; }
+        .brand-title { font-size: 24px; font-weight: 900; color: #2563eb; margin-bottom: 15px; }
+        .axis-btn { width: 100%; padding: 14px; margin-bottom: 10px; border: none; border-radius: 12px; color: white; font-weight: bold; font-size: 16px; cursor: pointer; transition: opacity 0.2s; }
+        .axis-btn:hover { opacity: 0.9; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .timer-box { background-color: #fef2f2; color: #dc2626; padding: 5px 10px; border-radius: 8px; font-weight: bold; }
+        .question-txt { font-size: 18px; font-weight: bold; margin-bottom: 20px; text-align: right; line-height: 1.6; }
+        .option-btn { width: 100%; text-align: right; padding: 14px; margin-bottom: 10px; border: 2px solid var(--border-color); background: var(--card-bg); color: var(--text-color); border-radius: 12px; font-size: 15px; cursor: pointer; font-weight: 500; }
+        .feedback { margin-top: 15px; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; text-align: center; }
+        .btn-next { width: 100%; padding: 14px; border: none; border-radius: 12px; background-color: #2563eb; color: white; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 15px; }
+        .btn-next:disabled { background-color: #9ca3af; cursor: not-allowed; }
+        footer { background-color: #111827; color: #9ca3af; text-align: center; padding: 15px; font-size: 13px; margin-top: 20px; width: 100%; }
+        footer a { color: #38bdf8; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div style="width: 100%; display: flex; flex-direction: column; min-height: 100vh;">
+        <!-- الإعلان الثابت -->
+        <div class="banner">
+            📢 يوجد معسكر ببساطة للمحاور: تدريب كامل، ملفات، وااختبارات باشتراك شهري 50ج بس! 
+            <a href="https://wa.me/201505191893" target="_blank">تواصل واتس الآن اضغط هنا</a>
+        </div>
+
+        <!-- أدوات التحكم -->
+        <div class="controls">
+            <button onclick="toggleDarkMode()" id="theme-btn" class="btn-control">🌙 الوضع الليلي</button>
+            <button onclick="toggleVoice()" id="voice-btn" class="btn-control" style="color: #16a34a;">🔊 الصوت: مفعّل</button>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <main>
+            <!-- 1. شاشة اختيار المحور مباشرة -->
+            <div id="axis-screen" class="card">
+                <h2 class="brand-title">🔥 منصة ببساطة التعليمية 🔥</h2>
+                <p style="margin-bottom: 20px; font-size: 14px; color: #6b7280;">اختر المحور لبدء اختبار محاكاة 2026 (30 سؤالاً - 30 ثانية لكل سؤال)</p>
+                
+                <button onclick="startQuizByAxis('تربوي')" class="axis-btn" style="background-color: #2563eb;">📝 محور التربوي</button>
+                <button onclick="startQuizByAxis('معلومات عامه')" class="axis-btn" style="background-color: #059669;">🌍 محور المعلومات العامة</button>
+                <button onclick="startQuizByAxis('اللغة العربية')" class="axis-btn" style="background-color: #d97706;">📖 محور اللغة العربية</button>
+                <button onclick="startQuizByAxis('حاسب آلي')" class="axis-btn" style="background-color: #7c3aed;">💻 محور الحاسب الآلي</button>
+            </div>
+
+            <!-- 2. شاشة الاختبار النشطة -->
+            <div id="quiz-screen" class="card hidden">
+                <h2 class="brand-title" style="font-size: 20px;">🔥 منصة ببساطة التعليمية 🔥</h2>
+                <div class="quiz-header">
+                    <div>
+                        <span id="current-axis" style="background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold;">المحور</span>
+                        <span id="question-number" style="font-size: 13px; margin-right: 5px; color: #6b7280;">سؤال 1</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="timer">30</span> ثانية
+                    </div>
+                </div>
+
+                <h3 id="question-text" class="question-txt">جاري تحميل السؤال...</h3>
+                <div id="options-container"></div>
+                <div id="feedback-container" class="feedback hidden"></div>
+                <button id="btn-next" onclick="nextQuestion()" disabled class="btn-next">أجب على السؤال أولاً</button>
+            </div>
+
+            <!-- 3. شاشة النتيجة النهائية -->
+            <div id="result-screen" class="card hidden">
+                <h2 class="brand-title">🎉 تم إنهاء الاختبار بنجاح 🎉</h2>
+                <p id="result-axis-title" style="margin-bottom: 15px; font-weight: bold;"></p>
+                
+                <div style="background: #f3f4f6; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <span style="font-size: 14px; color: #6b7280; display: block;">النتيجة الكلية</span>
+                    <span id="final-score" style="font-size: 40px; font-weight: 900; color: #2563eb;">0</span> <span style="font-size: 20px; font-weight: bold;">/ 30</span>
+                </div>
+
+                <button onclick="backToAxes()" class="btn-next" style="background-color: #2563eb; margin-bottom: 10px;">العودة للمحاور واختبار محور آخر</button>
+                <a id="whatsapp-share" href="#" target="_blank" class="btn-next" style="background-color: #16a34a; text-decoration: none; display: block; text-align: center;">💬 إرسال النتيجة لواتساب مستر محمد سيد</a>
+            </div>
+        </main>
+
+        <!-- الفوتر -->
+        <footer>
+            <p style="font-weight: bold; color: #f3f4f6; margin-bottom: 5px;">مقدم من صفحة ببساطة - إعداد: مستر محمد سيد ومس نورهان ابراهيم</p>
+            <p>للتواصل واتس على رقم: <a href="https://wa.me/201505191893">01505191893</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const baseQuestions = {
+            "تربوي": [
+                { q: "أي من النظريات التالية تركز على الوعي وعمليات التفكير الداخلية وكيفية معالجة المعلومات بدلاً من السلوك الظاهري؟", c: ["النظرية السلوكية", "النظرية المعرفية", "النظرية البنائية", "النظرية الاجتماعية"], a: 1, exp: "النظرية المعرفية هي التي تهتم بالعمليات الذهنية الداخلية ومعالجة المعلومات داخل العقل البشري." },
+                { q: "عند قيام المعلم بصياغة هدف سلوكي (أن يحلل الطالب الآثار المترتبة على التلوث)، يقع هذا الهدف في أي مستويات بلوم؟", c: ["التذكر", "الفهم", "التحليل", "التقويم"], a: 2, exp: "الهدف يطلب من الطالب القيام بعملية التحليل والتفكيك لعناصر المشكلة." },
+                { q: "وفقاً لنظرية جان بياجيه، الطفل الذي يستطيع التفكير المجرد والافتراضي يقع في مرحلة العمليات:", c: ["الحس حركية", "ما قبل العمليات", "العمليات المادية", "العمليات المجردة"], a: 3, exp: "مرحلة العمليات المجردة تبدأ من سن الحادية عشرة وتتميز بالتفكير الافتراضي المتقدم." }
+            ],
+            "معلومات عامه": [
+                { q: "ما هي الدولة العضو في جامعة الدول العربية والتي تقع بالكامل في النصف الجنوبي من الكرة الأرضية؟", c: ["جيبوتي", "جزر القمر", "الصومال", "موريتانيا"], a: 1, exp: "جمهورية جزر القمر تقع بالكامل في نصف الكرة الجنوبي في المحيط الهندي." },
+                { q: "مشروع 'مستقبل مصر' للإنتاج الزراعي يمثل الامتداد الشمالي الشرقي لأي من المشروعات القومية الكبرى؟", c: ["مشروع توشكى الخير", "مشروع الدلتا الجديدة", "شرق العوينات", "شمال سيناء"], a: 1, exp: "مشروع مستقبل مصر هو جزء أساسي من مشروع الدلتا الجديدة العملاق." }
+            ],
+            "اللغة العربية": [
+                { q: "ما هو الوزن الصرفي الصحيح لكلمة (يَعِظُونَ)؟", c: ["يَفْعَلُونَ", "يَعِلُونَ", "يَعِفُونَ", "يَفِلُونَ"], a: 1, exp: "الوزن الصرفي الصحيح هو يَعِلُونَ لأن فاء الكلمة وهي الواو حُذفت." },
+                { q: "ما نوع الهمزة في كلمة (ابْن) ولماذا؟", c: ["قطع، لأنها اسم علم", "وصل، لأنها من الأسماء السماعّية", "قطع، لأنها ثلاثي", "وصل، لأنها مصدر خماسي"], a: 1, exp: "كلمة ابن همزتها همزة وصل دائماً لأنها من الأسماء العشرة السماعّية." }
+            ],
+            "حاسب آلي": [
+                { q: "أي من بروتوكولات الشبكة التالية يُستخدم لتشفير وتأمين نقل البيانات عبر المواقع الإلكترونية (HTTPS) بشكل أساسي؟", c: ["SSL/TLS", "FTP", "SMTP", "DHCP"], a: 0, exp: "بروتوكول إس إس إل هو المسؤول عن تشفير وحماية حركة البيانات في المواقع الآمنة." },
+                { q: "في برنامج MS Excel، أي الاختصارات التالية يُستخدم لتثبيت الخلية داخل المعادلة؟", c: ["F2", "F4", "F7", "F11"], a: 1, exp: "زر إف أربعة يُستخدم لتثبيت مراجع الخلايا ووضع علامة الدولار في برنامج إكسل." }
+            ]
+        };
+
+        const quizData = {};
+        Object.keys(baseQuestions).forEach(axis => {
+            quizData[axis] = [];
+            for (let i = 0; i < 30; i++) {
+                let baseQ = baseQuestions[axis][i % baseQuestions[axis].length];
+                quizData[axis].push({
+                    q: `[محاكاة 2026] ${baseQ.q}`,
+                    c: baseQ.c,
+                    a: baseQ.a,
+                    exp: baseQ.exp
+                });
+            }
+        });
+
+        let selectedAxis = "";
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timerInterval;
+        let timeLeft = 30;
+        let activeQuestions = [];
+        let hasAnswered = false;
+        let isVoiceEnabled = true;
+
+        function speakText(text) {
+            if (!isVoiceEnabled) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "ar-EG";
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleVoice() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const btn = document.getElementById('voice-btn');
+            if (isVoiceEnabled) {
+                btn.innerText = "🔊 الصوت: مفعّل";
+                btn.style.color = "#16a34a";
+            } else {
+                btn.innerText = "🔇 الصوت: مكتوم";
+                btn.style.color = "#dc2626";
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.getElementById('theme-btn');
+            if(document.body.classList.contains('dark-mode')) {
+                btn.innerText = "☀️ الوضع الفاتح";
+            } else {
+                btn.innerText = "🌙 الوضع الليلي";
+            }
+        }
+
+        function startQuizByAxis(axisName) {
+            selectedAxis = axisName;
+            activeQuestions = quizData[axisName];
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            document.getElementById('axis-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            clearInterval(timerInterval);
+            timeLeft = 30;
+            hasAnswered = false;
+            
+            document.getElementById('timer').innerText = timeLeft;
+            
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.classList.add('hidden');
+            feedbackContainer.style.background = "transparent";
+            
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = true;
+            btnNext.innerText = "أجب على السؤال أولاً";
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoRevealAnswer();
+                }
+            }, 1000);
+
+            const question = activeQuestions[currentQuestionIndex];
+
+            document.getElementById('current-axis').innerText = `محور: ${selectedAxis}`;
+            document.getElementById('question-number').innerText = `سؤال ${currentQuestionIndex + 1} من 30`;
+            document.getElementById('question-text').innerText = question.q;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.c.forEach((choice, index) => {
+                const button = document.createElement('button');
+                button.className = "option-btn";
+                button.id = `option-${index}`;
+                button.innerText = choice;
+                button.onclick = () => { if (!hasAnswered) checkAnswer(index); };
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            hasAnswered = true;
+            clearInterval(timerInterval);
+            
+            const question = activeQuestions[currentQuestionIndex];
+            const feedbackContainer = document.getElementById('feedback-container');
+            
+            question.c.forEach((_, index) => {
+                const btn = document.getElementById(`option-${index}`);
+                if (index === question.a) {
+                    btn.style.borderColor = "#22c55e";
+                    btn.style.backgroundColor = "#f0fdf4";
+                    btn.style.color = "#15803d";
+                    btn.style.fontWeight = "bold";
+                }
+                if (selectedIndex === index && selectedIndex !== question.a) {
+                    btn.style.borderColor = "#ef4444";
+                    btn.style.backgroundColor = "#fef2f2";
+                    btn.style.color = "#b91c1c";
+                    btn.style.fontWeight = "bold";
+                }
+            });
+
+            if (selectedIndex === question.a) {
+                score++;
+                feedbackContainer.innerText = "✨ إجابة صحيحة أحسنت! الشرح: " + question.exp;
+                feedbackContainer.style.backgroundColor = "#dcfce7";
+                feedbackContainer.style.color = "#15803d";
+                feedbackContainer.classList.remove('hidden');
+                speakText("إجابة صحيحة، أحسنت. " + question.exp);
+            } else {
+                feedbackContainer.innerText = `❌ إجابة خاطئة! الإجابة الصحيحة هي: ${question.c[question.a]}. الشرح: ${question.exp}`;
+                feedbackContainer.style.backgroundColor = "#fee2e2";
+                feedbackContainer.style.color = "#b91c1c";
+                feedbackContainer.classList.remove('hidden');
+                speakText("إجابة خاطئة. الإجابة الصحيحة هي " + question.c[question.a] + ". " + question.exp);
+            }
+
+            enableNextButton();
+        }
+
+        function autoRevealAnswer() {
+            hasAnswered = true;
+            const question = activeQuestions[currentQuestionIndex];
+            const feedbackContainer = document.getElementById('feedback-container');
+
+            const correctBtn = document.getElementById(`option-${question.a}`);
+            correctBtn.style.borderColor = "#22c55e";
+            correctBtn.style.backgroundColor = "#f0fdf4";
+            correctBtn.style.color = "#15803d";
+
+            feedbackContainer.innerText = `⏳ انتهى الوقت! الإجابة الصحيحة هي: ${question.c[question.a]}. الشرح: ${question.exp}`;
+            feedbackContainer.style.backgroundColor = "#fef3c7";
+            feedbackContainer.style.color = "#b45309";
+            feedbackContainer.classList.remove('hidden');
+            speakText("انتهى الوقت. الإجابة الصحيحة هي " + question.c[question.a] + ". " + question.exp);
+
+            enableNextButton();
+        }
+
+        function enableNextButton() {
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = false;
+            btnNext.innerText = currentQuestionIndex < 29 ? "السؤال التالي ⟵" : "عرض نتيجة المحور";
+        }
+
+        function nextQuestion() {
+            window.speechSynthesis.cancel();
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < 30) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            document.getElementById('result-axis-title').innerText = `نتيجة اختبار محور (${selectedAxis})`;
+            document.getElementById('final-score').innerText = score;
+            
+            const text = encodeURIComponent(`مرحباً مستر محمد سيد، لقد أتممت اختبار محاكاة التنظيم والإدارة 2026 في محور (${selectedAxis}) بنجاح وحصلت على: ${score} من 30.`);
+            document.getElementById('whatsapp-share').href = `https://wa.me/201505191893?text=${text}`;
+        }
+
+        function backToAxes() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('axis-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
